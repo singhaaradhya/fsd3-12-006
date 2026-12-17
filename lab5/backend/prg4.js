@@ -13,8 +13,8 @@ app.get("/api/products",(req,res)=>{
     //   price,
     //   id,
     // }));
-    let sortedProducts = products.map(({description,reviews,....rest })=>rest,
-);
+    let sortedProducts = products.map(({description,reviews,...rest })=>rest,
+);p
 
     res.status(200).json({count:sortedProducts.length,data:sortedProducts});
 });
@@ -31,3 +31,4 @@ app.get("/api/product/:pid",(req,res)=>{
 app.use((req,res)=>{
     res.status(404).send("<h1>Page Not found");
 });
+ 
